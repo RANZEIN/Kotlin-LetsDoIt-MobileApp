@@ -109,6 +109,8 @@ fun AddEditTaskScreen(
                     } else {
                         viewModel.updateTask(taskId, task)
                     }
+                    // Pastikan daftar terbarui saat kembali ke Home
+                    viewModel.loadTasks()
                     onNavigateBack()
                 },
                 modifier = Modifier.align(Alignment.End),
