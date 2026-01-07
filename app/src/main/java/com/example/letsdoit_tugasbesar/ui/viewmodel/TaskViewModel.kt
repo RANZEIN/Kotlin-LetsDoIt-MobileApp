@@ -65,8 +65,9 @@ class TaskViewModel(private val repository: TaskRepository) : ViewModel() {
             _uiState.value = TaskUiState.Loading
             repository.createTask(task)
                 .fold(
-                    onSuccess = {
-                        loadTasks()
+                    onSuccess = { createdTask ->
+                        // Update state langsung supaya UI tidak perlu refresh manual
+                        _tasks.value = _tasks.value + createdTask
                         _uiState.value = TaskUiState.Success
                     },
                     onFailure = { error ->
@@ -81,8 +82,11 @@ class TaskViewModel(private val repository: TaskRepository) : ViewModel() {
             _uiState.value = TaskUiState.Loading
             repository.updateTask(id, task)
                 .fold(
-                    onSuccess = {
-                        loadTasks()
+                    onSuccess = { updatedTask ->
+                        // Ganti task lama di list dengan yang baru
+                        _tasks.value = _tasks.value.map { existing ->
+                            if (existing.id == updatedTask.id) updatedTask else existing
+                        }
                         _selectedTask.value = null
                         _uiState.value = TaskUiState.Success
                     },
@@ -99,7 +103,8 @@ class TaskViewModel(private val repository: TaskRepository) : ViewModel() {
             repository.deleteTask(id)
                 .fold(
                     onSuccess = {
-                        loadTasks()
+                        // Hapus dari state saat ini
+                        _tasks.value = _tasks.value.filterNot { it.id == id }
                         _uiState.value = TaskUiState.Success
                     },
                     onFailure = { error ->
