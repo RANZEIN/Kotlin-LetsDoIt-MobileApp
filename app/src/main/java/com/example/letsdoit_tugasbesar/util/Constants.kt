@@ -2,7 +2,9 @@ package com.example.letsdoit_tugasbesar.util
 
 object Constants {
     // API Base URL - Ganti dengan URL MockAPI atau JSON Server Anda
-    const val BASE_URL = "https://6958ff076c3282d9f1d656c9.mockapi.io/api/letsdoit/:endpoint"
+    // HARUS diakhiri dengan "/" dan TANPA placeholder tambahan
+    // Contoh MockAPI: https://6958ff076c3282d9f1d656c9.mockapi.io/api/letsdoit/
+    const val BASE_URL = "https://6958ff076c3282d9f1d656c9.mockapi.io/api/letsdoit/"
     
     // SharedPreferences Keys
     const val PREFS_NAME = "student_planner_prefs"
