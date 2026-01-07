@@ -36,6 +36,11 @@ fun HomeScreen(
     val filterStatus by viewModel.filterStatus.collectAsState()
     val filteredTasks = viewModel.getFilteredTasks()
     
+    // Muat ulang saat screen pertama kali tampil
+    LaunchedEffect(Unit) {
+        viewModel.loadTasks()
+    }
+    
     var showFilterMenu by remember { mutableStateOf(false) }
     
     Scaffold(
@@ -48,6 +53,9 @@ fun HomeScreen(
                     }
                 },
                 actions = {
+                    IconButton(onClick = { viewModel.loadTasks() }) {
+                        Icon(Icons.Default.Refresh, contentDescription = "Refresh")
+                    }
                     IconButton(onClick = { showFilterMenu = true }) {
                         Icon(Icons.Default.FilterList, contentDescription = "Filter")
                     }
